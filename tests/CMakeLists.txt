@@ -30,6 +30,8 @@ add_executable(pipes_test
     integration_tests.cpp)
 add_test(NAME pipes_test COMMAND pipes_test)
 
+target_link_libraries(pipes_test PRIVATE Catch2::Catch2WithMain)
+
 target_include_directories(pipes_test PRIVATE
                            $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/include>)
